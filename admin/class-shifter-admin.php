@@ -210,10 +210,18 @@ class Shifter_Admin {
 	/**
 	 * Shifter Icon
 	 *
+	 * Returns the Shifter logo as an SVG data URI for the admin menu.
+	 * WordPress renders only `data:image/svg+xml;base64,` icons as a background
+	 * image; any other data URI (such as PNG) goes through esc_url(), which
+	 * strips the `data:` scheme, so the icon would not be shown.
+	 *
 	 * @since 1.0.0
+	 * @since 1.3.7 Use an SVG data URI instead of PNG.
+	 *
+	 * @return string SVG data URI.
 	 */
 	public function shifter_icon() {
-		return 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAABmJLR0QA/wD/AP+gvaeTAAAACXBIWXMAAC4jAAAuIwF4pT92AAAAB3RJTUUH4QUQCAwVRk5ANwAAAeFJREFUOMu9lEFIVEEYx38zs7LiQSja7BAaHcIoaqGDslFIyEadYusU0cki6yAaBV0FD8kSBGlLeVEwIcgkKMukDmEYLLXtJamI7dihQ0Qs+t73psM+t0V9vidI32mGmfl98/2/+Y/Cj9nMSN6IHIiJgxEHI+6ftplrW9hgxGrGFqgLWIscmk2OWqDajGS1ZS0A5RpwGeBDR7824hITB+05Xut8llLystKeKCNuRW/XVUpZ2fZlogKczYzQOdl1LiBpCYgD9aAO+vMe4Ea1Mq0KWDkO2BhA52QXr07dw3jSqj25YMTJp6Z7J/wDiQoMwC7L0ABs93lvEp/H06t0OjZ1EavUDNAHPHiXzu6PINnXHQujR3/sPR8ofKL6hpRKhMB+WaP3ATR9GgsAWo4Aj4Du9hdXX68D+yi6fuvO4v2l9bpMx5NLeeAMwNsTt0hN961J21UYflpKXtnYww6C/YMO/R+nRPHruO/xOuB32OaVdmPu5G2lrBf3fxyMuN6yU4y4uuoOcW1zMbcY5YaNvg3jIRf5BhyKAiz7TmgMqe5hpKYcftazhGUwBOY1F3M3I3c59bx3AMvjtVkWqzgN8D3ZHQ04n87S9vJ6BjgLzAGLFn4COWDP7vd3pgBaCndXnf0LIlef9HGSOIAAAAAASUVORK5CYII=';
+		return 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiA0NiI+PHBhdGggZmlsbD0iI0Y4MEE1QiIgZD0iTTUuODkzIDM0LjcyN0gyOC4zOEMyOC4zOCA0MC45NSAyMy4zNDEgNDYgMTcuMTMyIDQ2Yy02LjIxIDAtMTEuMjM5LTUuMDUtMTEuMjM5LTExLjI3M3ptMTkuODI2LTIyLjc3djEwLjc3OGwxMC4yOS0xMC43NzdoLTEwLjI5em0tNS4wNTUgMGgtNy4wNTZ2MTkuNWg3LjA1NnYtMTkuNXpNMTAuNTIgMEgwdjEwLjUzN2gxMC41MlYwek05LjAzMiAxOC41NThhMy43ODEgMy43ODEgMCAwMC0zLjc3Mi0zLjc4NCAzLjc3NiAzLjc3NiAwIDAwLTMuNzcyIDMuNzg0QTMuNzgxIDMuNzgxIDAgMDA1LjI2IDIyLjM0YTMuNzc2IDMuNzc2IDAgMDAzLjc3Mi0zLjc4NHoiLz48L3N2Zz4=';
 	}
 
 	/**
